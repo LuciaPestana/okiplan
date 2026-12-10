@@ -1,5 +1,7 @@
 package io.github.luciapestana.eventosapi.service;
 
+import io.github.luciapestana.eventosapi.exception.ConflictoException;
+import io.github.luciapestana.eventosapi.exception.RecursoNoEncontradoException;
 import io.github.luciapestana.eventosapi.model.Categoria;
 import io.github.luciapestana.eventosapi.repository.CategoriaRepository;
 import org.springframework.stereotype.Service;
@@ -21,7 +23,7 @@ public class CategoriaService {
 
     public Categoria crear(String nombre) {
         if (categoriaRepository.existsByNombre(nombre)) {
-            throw new IllegalArgumentException("Ya existe una categoría con ese nombre");
+            throw new ConflictoException("Ya existe una categoría con ese nombre");
         }
         Categoria categoria = new Categoria();
         categoria.setNombre(nombre);
@@ -29,13 +31,13 @@ public class CategoriaService {
     }
     public Categoria buscarPorId(Integer id) {
         return categoriaRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("No existe la categoría con id " + id));
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe la categoría con id " + id));
     }
 
     public Categoria actualizar(Integer id, String nombre) {
         Categoria categoria = buscarPorId(id);
         if (!categoria.getNombre().equals(nombre) && categoriaRepository.existsByNombre(nombre)) {
-            throw new IllegalArgumentException("Ya existe una categoría con ese nombre");
+            throw new ConflictoException("Ya existe una categoría con ese nombre");
         }
         categoria.setNombre(nombre);
         return categoriaRepository.save(categoria);
