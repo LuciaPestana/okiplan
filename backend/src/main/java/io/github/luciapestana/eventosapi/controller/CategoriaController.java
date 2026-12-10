@@ -1,7 +1,9 @@
 package io.github.luciapestana.eventosapi.controller;
 
+import io.github.luciapestana.eventosapi.dto.CategoriaRequest;
 import io.github.luciapestana.eventosapi.model.Categoria;
 import io.github.luciapestana.eventosapi.service.CategoriaService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,13 +31,13 @@ public class CategoriaController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Categoria crear(@RequestBody Categoria categoria) {
-        return categoriaService.crear(categoria.getNombre());
+    public Categoria crear(@Valid @RequestBody CategoriaRequest request) {
+        return categoriaService.crear(request.nombre());
     }
 
     @PutMapping("/{id}")
-    public Categoria actualizar(@PathVariable Integer id, @RequestBody Categoria categoria) {
-        return categoriaService.actualizar(id, categoria.getNombre());
+    public Categoria actualizar(@PathVariable Integer id, @Valid @RequestBody CategoriaRequest request) {
+        return categoriaService.actualizar(id, request.nombre());
     }
 
     @DeleteMapping("/{id}")
