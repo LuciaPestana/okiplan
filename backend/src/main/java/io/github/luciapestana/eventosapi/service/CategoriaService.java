@@ -27,4 +27,25 @@ public class CategoriaService {
         categoria.setNombre(nombre);
         return categoriaRepository.save(categoria);
     }
+    public Categoria buscarPorId(Integer id) {
+        return categoriaRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("No existe la categoría con id " + id));
+    }
+
+    public Categoria actualizar(Integer id, String nombre) {
+        Categoria categoria = buscarPorId(id);
+        if (!categoria.getNombre().equals(nombre) && categoriaRepository.existsByNombre(nombre)) {
+            throw new IllegalArgumentException("Ya existe una categoría con ese nombre");
+        }
+        categoria.setNombre(nombre);
+        return categoriaRepository.save(categoria);
+    }
+
+    public void eliminar(Integer id) {
+        Categoria categoria = buscarPorId(id);
+        categoriaRepository.delete(categoria);
+    }
+
+
+
 }
