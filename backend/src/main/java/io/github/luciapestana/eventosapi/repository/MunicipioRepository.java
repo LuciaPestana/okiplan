@@ -8,4 +8,6 @@ import java.util.List;
 public interface MunicipioRepository extends JpaRepository<Municipio, Integer> {
 
     List<Municipio> findByProvinciaIdOrderByNombre(Integer provinciaId);
+
+    boolean existsByNombre(String nombre);
 }
